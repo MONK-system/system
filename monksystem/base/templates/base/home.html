@@ -13,8 +13,8 @@
                     <tr>
                         <th>File ID</th>
                         <th>Title</th>
-                        <th>Claimed By</th>
-                        <th>Claimed At</th>
+                        <th>Imported By</th>
+                        <th>Imported At</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -22,21 +22,21 @@
                 <tbody>
                     {% for file in files %}
                     <tr>
-                        {% with file.fileclaim_set.first as claim %}
-                            {% if claim and claim.doctor.user == user %}
+                        {% with file.fileimport_set.first as import_ %}
+                            {% if import_ and import_.doctor.user == user %}
                                 <td><a href="{% url 'file' file.id %}">{{ file.id }}</a></td>
                             {% else %}
                                 <td>{{ file.id }}</td>
                             {% endif %}
                             <td>{{ file.title }}</td>
-                            {% if claim %}
-                                <td><a href="{% url 'doctor' claim.doctor.id %}">{{ claim.doctor.name }}</a></td>
-                                <td>{{ claim.claimed_at|date:"Y-m-d H:i" }}</td>
-                                <td>Already Claimed</td>
+                            {% if import_ %}
+                                <td><a href="{% url 'doctor' import_.doctor.id %}">{{ import_.doctor.name }}</a></td>
+                                <td>{{ import_.imported_at|date:"Y-m-d H:i" }}</td>
+                                <td>Already Imported</td>
                             {% else %}
-                                <td>Not Claimed</td>
+                                <td>Not Imported</td>
                                 <td>N/A</td>
-                                <td><a href="{% url 'claim_file' file.id %}" class="btn btn-primary">Claim</a></td>
+                                <td><a href="{% url 'import_file' file.id %}" class="btn btn-primary">Import</a></td>
                             {% endif %}
                         {% endwith %}
                     </tr>

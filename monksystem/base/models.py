@@ -59,11 +59,11 @@ class File(models.Model):
     def __str__(self):
         return self.title
 
-# Model for file claims
-class FileClaim(models.Model):
+# Model for file imports
+class FileImport(models.Model):
     doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE)
     file = models.ForeignKey(File, on_delete=models.CASCADE)
-    claimed_at = models.DateTimeField(auto_now_add=True)
+    imported_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.file.title} claimed by {self.doctor.name}"
+        return f"{self.file.title} imported by {self.doctor.name}"

@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate,login,logout
-from .models import Patient, Doctor, Project, Vitals, File, FileClaim
+from .models import Patient, Doctor, Project, Vitals, File, FileImport
 from django.contrib import messages
 from .forms import FileForm, DoctorRegistrationForm  # Import the FileForm
 from django.conf import settings
@@ -45,12 +45,12 @@ def contact(request):
 def file(request, file_id):
     file = get_object_or_404(File, id=file_id)
     try:
-        claim = FileClaim.objects.get(file=file, doctor__user=request.user)
-    except FileClaim.DoesNotExist:
-        # If the file is not claimed by the current user, return an error or redirect
+        import_ = FileImport.objects.get(file=file, doctor__user=request.user)
+    except FileImport.DoesNotExist:
+        # If the file is not imported by the current user, return an error or redirect
         return HttpResponseForbidden("You do not have permission to view this file.")
 
-    # If the user has claimed the file, proceed with showing the content
+    # If the user has imported the file, proceed with showing the content
     is_text_file = file.file.name.endswith('.txt')
     
     if is_text_file:
@@ -279,22 +279,22 @@ def upload_file(request):
 
 
 @login_required
-def claim_file(request, file_id):
-    file_to_claim = get_object_or_404(File, id=file_id)
+def import_file(request, file_id):
+    file_to_import = get_object_or_404(File, id=file_id)
 
-    # Check if the file has already been claimed
-    if FileClaim.objects.filter(file=file_to_claim).exists():
-        messages.error(request, "This file has already been claimed.")
+    # Check if the file has already been imported
+    if FileImport.objects.filter(file=file_to_import).exists():
+        messages.error(request, "This file has already been imported.")
         return redirect('home')
 
     try:
         doctor = request.user.doctor
     except Doctor.DoesNotExist:
-        messages.error(request, "You are not registered as a doctor. Only doctors can claim files.")
+        messages.error(request, "You are not registered as a doctor. Only doctors can import files.")
         return redirect('home')
     
-    FileClaim.objects.create(doctor=doctor, file=file_to_claim)
-    messages.success(request, "File claimed successfully.")
+    FileImport.objects.create(doctor=doctor, file=file_to_import)
+    messages.success(request, "File imported successfully.")
     return redirect('home')
 
 @login_required
@@ -319,4 +319,3 @@ def import_files(request):
         return HttpResponse("No more files to import.")
     else:
         return HttpResponse("Files imported successfully.")
-    

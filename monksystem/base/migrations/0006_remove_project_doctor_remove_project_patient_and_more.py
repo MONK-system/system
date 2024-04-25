@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('base', '0005_file_fileclaim'),
+        ('base', '0005_file_fileimport'),
     ]
 
     operations = [

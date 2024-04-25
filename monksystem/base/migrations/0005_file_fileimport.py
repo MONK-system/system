@@ -21,10 +21,10 @@ class Migration(migrations.Migration):
             ],
         ),
         migrations.CreateModel(
-            name='FileClaim',
+            name='FileImport',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('claimed_at', models.DateTimeField(auto_now_add=True)),
+                ('imported_at', models.DateTimeField(auto_now_add=True)),
                 ('doctor', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='base.doctor')),
                 ('file', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='base.file')),
             ],
